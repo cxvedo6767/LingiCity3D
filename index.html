@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LingvoCity 3D — Grand City &amp; Interiors</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <div id="hud" class="hide">
+    <div id="obj"></div>
+    <div id="mission-badge" title="შესრულებული მისიები">0 / 7</div>
+    <div id="score">★ 0</div>
+  </div>
+
+  <div id="toast" class="toast hide" aria-live="polite"></div>
+
+  <button id="talk" class="hide" type="button">💬 დაელაპარაკე (E / Space)</button>
+  <div id="joy" class="hide"><div id="knob"></div></div>
+  <canvas id="mm" width="156" height="156" class="hide" title="მინი-რუკა"></canvas>
+
+  <button id="cam" class="hide" type="button" aria-label="კამერის ხედი" title="ხედის შეცვლა (V)">📷</button>
+  <button id="snd" class="hide" type="button" aria-label="ხმა" title="ხმა (M)">🔊</button>
+  <button id="vrb" class="hide" type="button">🥽 VR</button>
+
+  <!-- Start Screen -->
+  <div id="start" class="ov mid">
+    <div class="panel">
+      <h1>LingvoCity 3D</h1>
+      <p class="lead">
+        დიდი 3D ქალაქი ფართო გზებით, სკვერებით, ბაღებით, სკოლით, შენობებში შესასვლელებით და ოჯახებით/ბავშვებით.
+        შედი შენობებში, დაათვალიერე ინტერიერი და უპასუხე პერსონაჟებს ხმით ან ვარიანტებით.
+      </p>
+      <div class="controls-grid">
+        <div><b>PC:</b> WASD / ისრები, Shift (სირბილი), E/Space, Q/R, V, მაუსი</div>
+        <div><b>Gamepad:</b> სტიკები / D-Pad, A/X/Y</div>
+        <div><b>Touch / VR:</b> ჯოისტიკი, VR სტიკი</div>
+        <div><b>ხმა:</b> 🎤 თქვი და ჩაწერე პასუხი</div>
+      </div>
+      <b>აირჩიე სასწავლო ენა:</b>
+      <div class="langs">
+        <button class="lang" type="button" data-l="en">🇬🇧<br>English</button>
+        <button class="lang" type="button" data-l="de">🇩🇪<br>Deutsch</button>
+        <button class="lang" type="button" data-l="fr">🇫🇷<br>Français</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dialog Modal -->
+  <div id="dlg" class="ov hide" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <div class="panel">
+      <div class="dlg-top">
+        <h2 id="mt"></h2>
+        <button id="close-dlg" class="mini-btn" type="button" title="დახურვა">✕</button>
+      </div>
+      <div class="npc">
+        <span id="npc"></span>
+        <button id="say" type="button" title="პერსონაჟის ფრაზის მოსმენა">🔊</button>
+      </div>
+      <p class="ask" id="ask"></p>
+      <div id="opts"></div>
+
+      <div class="voice-box">
+        <div class="voice-actions">
+          <button id="mic" class="go voice-btn" type="button">🎤 თქვი და ჩაწერე პასუხი</button>
+          <button id="play-rec" class="secondary-btn hide" type="button">▶ ჩანაწერი</button>
+          <button id="hint-btn" class="secondary-btn" type="button">💡 მინიშნება (H)</button>
+        </div>
+        <div id="voice-live" class="voice-live"></div>
+      </div>
+
+      <p class="msg" id="msg" aria-live="polite"></p>
+      <button class="go hide" id="next" type="button">გაგრძელება</button>
+    </div>
+  </div>
+
+  <!-- End Screen -->
+  <div id="end" class="ov mid hide">
+    <div class="panel">
+      <h2>ყველა მისია შესრულებულია! 🎆</h2>
+      <p class="stars" id="stars"></p>
+      <p>ქალაქი სრულად გაიხსნა! შენი ქულა: <b id="fin"></b> / <b id="max-score">140</b>.</p>
+      <div class="end-actions">
+        <button class="go" id="again" type="button">თავიდან თამაში</button>
+        <button class="go secondary-btn" id="look" type="button">ქალაქის დათვალიერება</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="audio-voice.js"></script>
+  <script src="game.js"></script>
+  <script src="input-pc.js"></script>
+  <script src="input-gamepad.js"></script>
+  <script src="input-vr.js"></script>
+
+
+  <div id="crosshair" class="hide" aria-hidden="true">+</div>
+  <button id="shiftlock" class="hide" type="button" aria-pressed="false" title="ShiftLock (L)">🔓 ShiftLock</button>
+</body>
+</html>
